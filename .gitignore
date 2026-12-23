@@ -1,0 +1,13 @@
+upstream/
+.env
+node_modules/
+versions/
+*.env
+results/
+test-results/
+playwright-report/
+reports/
+test-results/
+playwright-report/
+notes/*
+tests/ui/scratch-version.spec.js

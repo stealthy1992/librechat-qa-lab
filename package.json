@@ -1,0 +1,17 @@
+{
+  "name": "librechat-qa-ui",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "register:test-users": "node scripts/register-test-users.js",
+    "test": "playwright test",
+    "test:v083": "playwright test --project=v0.8.3",
+    "test:rc1": "playwright test --project=rc1",
+    "test:v084": "playwright test --project=v0.8.4",
+    "test:v089": "playwright test --project=v0.8.9",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}

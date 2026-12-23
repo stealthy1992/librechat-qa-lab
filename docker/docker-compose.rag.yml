@@ -1,0 +1,37 @@
+# D:\librechat-qa\docker\docker-compose.rag.yml
+# Override file: adds the RAG API + pgvector to ONE stack. Use together with docker-compose.yml:
+#   docker compose ... -f docker-compose.yml -f docker-compose.rag.yml up -d
+# Embeddings: local Ollama (nomic-embed-text), so no API key and no cost. Run once: ollama pull nomic-embed-text
+services:
+  api:
+    environment:
+      - RAG_API_URL=http://rag_api:8000
+    depends_on:
+      - rag_api
+  vectordb:
+    image: docker.io/pgvector/pgvector:0.8.0-pg15-trixie
+    environment:
+      POSTGRES_DB: mydatabase
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    volumes:
+      - pgdata2:/var/lib/postgresql/data
+  rag_api:
+    image: registry.librechat.ai/librechat-ai/librechat-rag-api-dev:latest
+    env_file: ${ENV_FILE}
+    environment:
+      - DB_HOST=vectordb
+      - DB_PORT=5432
+      - POSTGRES_DB=mydatabase
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+      - RAG_PORT=8000
+      - EMBEDDINGS_PROVIDER=ollama
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - EMBEDDINGS_MODEL=nomic-embed-text
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - vectordb
+volumes:
+  pgdata2:

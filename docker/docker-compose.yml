@@ -1,0 +1,21 @@
+services:
+  api:
+    image: ${LC_IMAGE}
+    ports:
+      - "127.0.0.1:${HOST_PORT}:3080"
+    env_file: ${ENV_FILE}
+    depends_on: [mongodb]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - logs:/app/logs
+      - uploads:/app/uploads
+      - ./librechat.yaml:/app/librechat.yaml:ro
+  mongodb:
+    image: mongo:8.0.17
+    volumes:
+      - mongo:/data/db
+volumes:
+  logs:
+  uploads:
+  mongo:

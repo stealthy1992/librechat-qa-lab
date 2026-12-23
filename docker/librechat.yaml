@@ -1,0 +1,24 @@
+version: 1.2.8
+cache: true
+endpoints:
+  custom:
+    - name: "Fake"
+      apiKey: "fake"
+      baseURL: "http://host.docker.internal:4000/v1"
+      models:
+        default: ["fake-stream"]
+        fetch: false
+      titleConvo: false
+      modelDisplayLabel: "Fake"
+    - name: "Guarded"
+      apiKey: "guard-lab"
+      baseURL: "http://host.docker.internal:4001/v1"
+      models:
+        default: ["guard-stub", "guard-llama", "guard-gemini"]
+        fetch: false
+      titleConvo: false
+      modelDisplayLabel: "Guarded"
+
+fileConfig:
+  retainedFileCleanup: true
+  vectorOwnershipTrackingStart: '2026-12-01T00:00:00Z'
